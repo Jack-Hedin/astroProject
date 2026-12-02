@@ -3,6 +3,12 @@ import math
 from astropy.io import fits
 import time
 import matplotlib.pyplot as plt
+import argparse
+
+
+ap = argparse.ArgumentParser()
+ap.add_argument('--cso', type = float, default = .15)
+a = ap.parse_args()
 
 # Constants (only used for binary star mode)
 LIGHT_SPEED = 2.997e8  # m/s
@@ -25,7 +31,14 @@ lamb2 = 1000.0  # max wavelength [nm]
 # Simulation parameters
 incr = 8
 obj_type = 1  # 0 = binary star, else satellite object
-CSO_scale = 0.1 #was at .05
+CSO_scale = a.cso #was at .05
+"""
+0.05 = 13.82 -> 3.46: 0.05b ->  9.44
+0.1 = 13.07  -> 4.95
+0.15 = 12.63 -> 8.93: 0.15b -> 19.03
+0.2 = 12.31  -> 14.78
+0.3 = 11.88  -> 18.86
+"""
 display = 0  # Set to 1 to plot generated objects
 template_filename = "template.fits"  # Path and filename for satellite template FITS file
 
